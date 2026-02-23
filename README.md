@@ -43,19 +43,21 @@ A fully-functional **Netflix-inspired video streaming platform** built with the 
 
 Complete guides for every stage of your journey with this application:
 
-| Document                                                     | Purpose                                                                   | Read Time |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------- | --------- |
-| **[SETUP_GUIDE.md](./SETUP_GUIDE.md)**                       | Complete step-by-step installation and configuration guide                | 15 min    |
-| **[TROUBLESHOOTING.md](./TROUBLESHOOTING.md)**               | Common issues, error messages, and quick solutions                        | 12 min    |
-| **[VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)** | Comprehensive testing checklist to verify everything works                | 20 min    |
-| **[PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)**               | Technical architecture, API reference, database schema, and code examples | 25 min    |
+| Document                                                     | Purpose                                                                   | Best For                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------- |
+| **[USER_GUIDE.md](./USER_GUIDE.md)**                         | Simple, non-technical explanation of how to use the platform              | End users, non-tech stakeholders, managers  |
+| **[SETUP_GUIDE.md](./SETUP_GUIDE.md)**                       | Complete step-by-step installation and configuration guide                | Developers, IT teams, first-time setup      |
+| **[TROUBLESHOOTING.md](./TROUBLESHOOTING.md)**               | Common issues, error messages, and quick solutions                        | Developers, debugging issues                |
+| **[VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)** | Comprehensive testing checklist to verify everything works                | QA teams, testing and verification          |
+| **[PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)**               | Technical architecture, API reference, database schema, and code examples | Developers, architects, technical deep-dive |
 
 ### Quick Navigation
 
-**🆕 New to this project?** → Start with [SETUP_GUIDE.md](./SETUP_GUIDE.md)  
-**🐛 Something broken?** → Check [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)  
-**✅ Want to test everything?** → Follow [VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)  
-**🏗️ Need technical details?** → Read [PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)
+**👤 I'm a regular user** → Read [USER_GUIDE.md](./USER_GUIDE.md)  
+**🆕 I'm setting this up** → Start with [SETUP_GUIDE.md](./SETUP_GUIDE.md)  
+**🐛 Something is broken** → Check [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)  
+**✅ I need to test everything** → Follow [VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)  
+**🏗️ I need technical details** → Read [PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)
 
 ---
 
@@ -553,10 +555,11 @@ This project is provided as-is for educational and commercial use.
 
 ## 🎬 Ready to Get Started?
 
-**For first-time setup**: → [Start with SETUP_GUIDE.md](./SETUP_GUIDE.md)  
-**For quick troubleshooting**: → [Check TROUBLESHOOTING.md](./TROUBLESHOOTING.md)  
-**For complete testing**: → [Follow VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)  
-**For technical details**: → [Read PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)
+**I'm a user who wants to watch videos**: → [Read USER_GUIDE.md](./USER_GUIDE.md)  
+**I'm setting up the system**: → [Start with SETUP_GUIDE.md](./SETUP_GUIDE.md)  
+**Something's not working**: → [Check TROUBLESHOOTING.md](./TROUBLESHOOTING.md)  
+**I want to test everything**: → [Follow VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)  
+**I need technical information**: → [Read PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)
 
 ---
 
