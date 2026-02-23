@@ -1,0 +1,163 @@
+# ============================================
+# MERN Video Streaming Platform - .gitignore
+# ============================================
+
+# ============================================
+# DEPENDENCIES
+# ============================================
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.pnpm-debug.log
+
+# ============================================
+# ENVIRONMENT VARIABLES
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.test
+
+# ============================================
+# LOGS
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================
+# OPERATING SYSTEM
+# ============================================
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# ============================================
+# IDE & EDITOR
+# ============================================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.idea_modules/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*.sw?
+*~
+.project
+.classpath
+.c9/
+*.tern-port
+.vscode-test
+.vs/
+.vscode-test.log
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ============================================
+# BUILD & DIST
+# ============================================
+dist/
+build/
+out/
+*.cache
+.cache/
+coverage/
+.next/
+out/
+
+# ============================================
+# CLIENT SPECIFIC
+# ============================================
+client/dist/
+client/dist-ssr/
+client/.env.local
+client/.env.*.local
+
+# ============================================
+# SERVER SPECIFIC
+# ============================================
+server/.env
+server/.env.local
+server/.env.*.local
+
+# ============================================
+# UPLOADS & MEDIA FILES
+# ============================================
+# Keep the directories but ignore generated/uploaded files
+server/uploads/videos/*
+server/uploads/thumbnails/*
+!server/uploads/videos/.gitkeep
+!server/uploads/thumbnails/.gitkeep
+
+# ============================================
+# DATABASE
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+mongo.log
+mongodb/
+
+# ============================================
+# TEMPORARY FILES
+# ============================================
+tmp/
+temp/
+tempfile
+.temp/
+*.tmp
+
+# ============================================
+# TESTING
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+jest-coverage/
+test-results/
+
+# ============================================
+# RUNTIME
+# ============================================
+.eslintcache
+.node_repl_history
+.history/
+.vuepress/dist
+
+# ============================================
+# PACKAGE MANAGER
+# ============================================
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# ============================================
+# MISC
+# ============================================
+.env.example.backup
+*.pem
+*.key
+private/
+secrets/
+.DS_Store
+.AppleDouble
+.LSOverride
