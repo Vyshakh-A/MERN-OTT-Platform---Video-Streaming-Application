@@ -149,30 +149,50 @@ function RegisterPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center p-4">
+        <div className="min-h-screen bg-gradient-to-br from-black via-black to-zinc-900 text-white flex items-center justify-center p-4 relative overflow-hidden">
+            {/* Decorative elements */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/10 rounded-full blur-3xl -z-10"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-600/5 rounded-full blur-3xl -z-10"></div>
+
             <div className="w-full max-w-md">
-                <div className="bg-gray-900 border border-gray-800 rounded-lg p-8">
+                {/* Card Container */}
+                <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-2xl p-8 shadow-2xl">
                     {/* Header */}
                     <div className="text-center mb-8">
-                        <h1 className="text-3xl font-bold text-red-600 mb-2">
-                            StreamTube
-                        </h1>
-                        <p className="text-gray-400">Create your account</p>
+                        <div className="inline-block mb-4">
+                            <h1 className="text-4xl font-black text-transparent bg-gradient-to-r from-red-600 to-red-400 bg-clip-text">
+                                StreamTube
+                            </h1>
+                        </div>
+                        <p className="text-gray-400 font-medium">
+                            Create your account
+                        </p>
                     </div>
 
                     {/* Error Message */}
                     {error && (
-                        <div className="bg-red-900 bg-opacity-50 border border-red-500 rounded-lg p-4 mb-6 text-red-200 text-sm">
-                            {error}
+                        <div className="bg-red-600/20 border border-red-500 rounded-lg p-4 mb-6 text-red-200 text-sm font-medium flex items-start gap-3">
+                            <svg
+                                className="w-5 h-5 flex-shrink-0 mt-0.5"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                    clipRule="evenodd"
+                                />
+                            </svg>
+                            <span>{error}</span>
                         </div>
                     )}
 
                     {/* Registration Form */}
-                    <form onSubmit={handleSubmit} className="space-y-5">
+                    <form onSubmit={handleSubmit} className="space-y-4">
                         {/* Username Field */}
                         <div>
-                            <label className="block text-sm font-semibold mb-2">
-                                Username
+                            <label className="block text-sm font-bold text-white mb-2 uppercase tracking-wide">
+                                Full Name
                             </label>
                             <input
                                 type="text"
@@ -180,14 +200,14 @@ function RegisterPage() {
                                 value={formData.name}
                                 onChange={handleChange}
                                 placeholder="John Doe"
-                                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition duration-300"
                                 required
                             />
                         </div>
 
                         {/* Email Field */}
                         <div>
-                            <label className="block text-sm font-semibold mb-2">
+                            <label className="block text-sm font-bold text-white mb-2 uppercase tracking-wide">
                                 Email Address
                             </label>
                             <input
@@ -196,14 +216,14 @@ function RegisterPage() {
                                 value={formData.email}
                                 onChange={handleChange}
                                 placeholder="you@example.com"
-                                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition duration-300"
                                 required
                             />
                         </div>
 
                         {/* Password Field */}
                         <div>
-                            <label className="block text-sm font-semibold mb-2">
+                            <label className="block text-sm font-bold text-white mb-2 uppercase tracking-wide">
                                 Password
                             </label>
                             <input
@@ -212,17 +232,17 @@ function RegisterPage() {
                                 value={formData.password}
                                 onChange={handleChange}
                                 placeholder="••••••••"
-                                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition duration-300"
                                 required
                             />
-                            <p className="text-xs text-gray-400 mt-1">
-                                At least 6 characters
+                            <p className="text-xs text-gray-400 mt-1.5 flex items-center gap-1">
+                                <span>✓</span> At least 6 characters
                             </p>
                         </div>
 
                         {/* Confirm Password Field */}
                         <div>
-                            <label className="block text-sm font-semibold mb-2">
+                            <label className="block text-sm font-bold text-white mb-2 uppercase tracking-wide">
                                 Confirm Password
                             </label>
                             <input
@@ -231,26 +251,43 @@ function RegisterPage() {
                                 value={formData.confirmPassword}
                                 onChange={handleChange}
                                 placeholder="••••••••"
-                                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition duration-300"
                                 required
                             />
                         </div>
+
+                        {/* Agreement Checkbox */}
+                        <label className="flex items-start gap-3 py-2">
+                            <input
+                                type="checkbox"
+                                className="w-4 h-4 mt-1 rounded border-white/20 bg-white/5"
+                                required
+                            />
+                            <span className="text-xs text-gray-400">
+                                I agree to the{" "}
+                                <span className="text-red-500 hover:text-red-400 cursor-pointer">
+                                    Terms of Service
+                                </span>{" "}
+                                and{" "}
+                                <span className="text-red-500 hover:text-red-400 cursor-pointer">
+                                    Privacy Policy
+                                </span>
+                            </span>
+                        </label>
 
                         {/* Register Button */}
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-800 disabled:opacity-50 text-white font-semibold py-3 rounded-lg transition duration-200 mt-6"
+                            className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white font-bold py-3 rounded-lg transition duration-300 mt-6 uppercase tracking-wider text-sm"
                         >
                             {loading ? "Creating Account..." : "Create Account"}
                         </button>
                     </form>
 
                     {/* Divider */}
-                    <div className="my-6 flex items-center">
-                        <div className="flex-1 border-t border-gray-700"></div>
-                        <span className="px-3 text-gray-400 text-sm">OR</span>
-                        <div className="flex-1 border-t border-gray-700"></div>
+                    <div className="my-6 flex items-center gap-4">
+                        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
                     </div>
 
                     {/* Login Link */}
@@ -258,25 +295,21 @@ function RegisterPage() {
                         Already have an account?{" "}
                         <Link
                             to="/login"
-                            className="text-blue-400 hover:text-blue-300 font-semibold transition"
+                            className="text-red-500 hover:text-red-400 font-bold transition"
                         >
                             Sign in
                         </Link>
                     </p>
+                </div>
 
-                    {/* Terms Info */}
-                    <div className="mt-8 text-center text-xs text-gray-500">
-                        <p>
-                            By creating an account, you agree to our{" "}
-                            <span className="text-gray-400">
-                                Terms of Service
-                            </span>{" "}
-                            and{" "}
-                            <span className="text-gray-400">
-                                Privacy Policy
-                            </span>
-                        </p>
-                    </div>
+                {/* Bottom Link */}
+                <div className="text-center mt-6">
+                    <button
+                        onClick={() => window.history.back()}
+                        className="text-gray-400 hover:text-white transition font-medium"
+                    >
+                        ← Back
+                    </button>
                 </div>
             </div>
         </div>

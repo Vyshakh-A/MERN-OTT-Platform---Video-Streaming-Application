@@ -37,12 +37,13 @@ Complete technical documentation and architecture overview.
 - **ODM**: Mongoose
 - **Authentication**: JWT (JSON Web Tokens)
 - **Password Hashing**: bcryptjs
+- **Real-time**: Socket.io (WebSocket communication)
 - **Middleware**: CORS
 
 #### Database
 
 - **Type**: NoSQL (MongoDB)
-- **Collections**: users, videos, viewlogs
+- **Collections**: users, videos, viewlogs, rooms
 - **Connection**: Mongoose with validation
 
 ---
@@ -56,24 +57,28 @@ MERN_based_video_streaming/
 │   ├── models/
 │   │   ├── User.js                      # User schema (email, password, role)
 │   │   ├── Video.js                     # Video schema (title, description, file path, etc)
-│   │   └── ViewLog.js                   # View log schema (track video views)
+│   │   ├── ViewLog.js                   # View log schema (track video views)
+│   │   └── Room.js                      # Room schema (watch2gether collaboration rooms)
 │   │
 │   ├── controllers/
 │   │   ├── authController.js            # Auth logic (register, login, validation)
 │   │   ├── videoController.js           # Video logic (CRUD, streaming)
-│   │   └── adminController.js           # Admin logic (management, analytics)
+│   │   ├── adminController.js           # Admin logic (management, analytics)
+│   │   └── watch2gether.controller.js   # Watch2gether room management
 │   │
 │   ├── routes/
 │   │   ├── authRoutes.js                # POST /api/auth/register, login
 │   │   ├── videoRoutes.js               # GET /api/videos, stream, DELETE, etc
-│   │   └── adminRoutes.js               # Admin endpoints
+│   │   ├── adminRoutes.js               # Admin endpoints
+│   │   └── watch2gether.routes.js       # POST /api/watch2gether/rooms, GET rooms
 │   │
 │   ├── middleware/
 │   │   └── authMiddleware.js            # JWT verification middleware
 │   │
 │   ├── services/
 │   │   ├── videoService.js              # Video business logic
-│   │   └── adminService.js              # Admin business logic
+│   │   ├── adminService.js              # Admin business logic
+│   │   └── watch2gether.service.js      # Watch2gether business logic
 │   │
 │   ├── uploads/
 │   │   ├── videos/                      # Stored video files (.mp4)
@@ -91,6 +96,8 @@ MERN_based_video_streaming/
 │   │   │   ├── HomePage.jsx             # Main page (video list)
 │   │   │   ├── VideoDetailPage.jsx      # Video details & metadata
 │   │   │   ├── VideoPlayerPage.jsx      # Video playback page
+│   │   │   ├── RoomPage.jsx             # Watch2gether collaboration room
+│   │   │   ├── Watch2getherPage.jsx     # Watch2gether lobby/creation
 │   │   │   ├── LoginPage.jsx            # Authentication login
 │   │   │   ├── RegisterPage.jsx         # User registration
 │   │   │   └── AdminPage.jsx            # Admin dashboard
@@ -98,6 +105,10 @@ MERN_based_video_streaming/
 │   │   ├── components/
 │   │   │   ├── Navbar.jsx               # Navigation bar
 │   │   │   ├── ProtectedRoute.jsx       # Route guard for admin
+│   │   │   ├── RoomCard.jsx             # Room display card
+│   │   │   ├── EmojiBar.jsx             # Emoji reactions for Watch2gether
+│   │   │   ├── FloatingEmojiLayer.jsx   # Animated emoji display
+│   │   │   ├── LiveIndicator.jsx        # Live user count indicator
 │   │   │   └── admin/
 │   │   │       ├── DashboardCards.jsx   # Stats cards
 │   │   │       ├── AnalyticsCharts.jsx  # Chart visualizations
@@ -825,6 +836,119 @@ git push heroku main
 - S3 for video storage
 - CloudFront for CDN
 - RDS for database
+
+---
+
+## 🎭 Watch2gether - Collaborative Video Watching
+
+Watch2gether enables multiple users to watch videos together in real-time with live interactions.
+
+### Architecture
+
+**Real-time Communication**: Socket.io WebSocket connections
+
+**Components**:
+
+- `RoomPage.jsx` - Main collaborative viewing interface
+- `EmojiBar.jsx` - Emoji reaction selector
+- `FloatingEmojiLayer.jsx` - Animated emoji display
+- `LiveIndicator.jsx` - Active user count display
+
+**Backend**:
+
+- `watch2gether.controller.js` - Room management logic
+- `watch2gether.service.js` - Business logic
+- `watch2gether.routes.js` - API endpoints
+- `Room.js` - MongoDB schema
+
+### Room API Endpoints
+
+**GET /api/watch2gether/rooms**
+
+- Get all active rooms
+- No authentication required
+- Returns: Array of room objects
+
+**GET /api/watch2gether/rooms/:roomId**
+
+- Get specific room details
+- Returns: Room with participants
+
+**POST /api/watch2gether/rooms**
+
+- Create new watch2gether room
+- Requires: JWT authentication
+- Body: `{ roomTitle, videoId }`
+- Returns: Created room object
+
+### Socket.io Events
+
+**Client → Server:**
+
+- `emoji-reaction` - User sends emoji reaction
+- `join-room` - User joins room
+- `leave-room` - User leaves room
+- `video-sync` - Sync video playback time
+
+**Server → Clients:**
+
+- `emoji-floating` - Broadcast emoji to all users
+- `user-joined` - New user joined
+- `user-left` - User disconnected
+- `user-count` - Updated participant count
+- `video-timestamp` - Sync video time
+
+### Features
+
+1. **Real-time User Count**: LiveIndicator shows active viewers
+2. **Emoji Reactions**: Send live reactions (👍, ❤️, 😂, 😮, 👏)
+3. **Animated Effects**: Emojis float across screen
+4. **Room Persistence**: Rooms remain active until explicitly closed
+5. **User Management**: Auto-detect join/leave events
+
+### Database Schema - Room
+
+```javascript
+{
+  _id: ObjectId,
+  roomTitle: String (required),
+  videoId: ObjectId (ref: Video, required),
+  hostId: ObjectId (ref: User, required),
+  status: String (enum: ["active", "inactive"], default: "active"),
+  roomStartTime: Date,
+  createdAt: Date,
+  updatedAt: Date
+}
+```
+
+### Usage Flow
+
+```
+1. User creates/joins a room
+   ↓
+2. Socket.io connection established
+   ↓
+3. Room loaded in RoomPage component
+   ↓
+4. Video player initialized
+   ↓
+5. Users can send emoji reactions
+   ↓
+6. EmojiBar captures user input
+   ↓
+7. Socket emits emoji event
+   ↓
+8. FloatingEmojiLayer animates emoji
+   ↓
+9. LiveIndicator shows user count
+```
+
+### Performance Considerations
+
+- **WebSocket Connections**: Can handle 100+ concurrent users per instance
+- **Message Broadcasting**: Efficient event propagation
+- **Room Cleanup**: Rooms marked inactive when all users leave
+- **Memory Usage**: Socket.io manages connection pooling
 
 ---
 

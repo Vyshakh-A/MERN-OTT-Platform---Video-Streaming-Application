@@ -204,6 +204,43 @@ The system comes with **20 example videos** already loaded:
 
 You can use these to test the platform or add your own videos later.
 
+## 🎭 Watch2gether - Watch Videos Together!
+
+The **Watch2gether** feature lets you watch videos with friends in real-time!
+
+### What is Watch2gether?
+
+Think of it as a virtual watch party:
+
+- ✅ Create a room to watch a video with others
+- ✅ Other people can join your room using a link
+- ✅ Everyone watches the **same video at the same time**
+- ✅ Send **live emoji reactions** (👍, ❤️, 😂, etc.)
+- ✅ See how many people are watching with you
+
+### How to Create a Watch2gether Room
+
+1. Select any video you want to watch
+2. Look for the **"Watch Together"** button
+3. Click it to create a new room
+4. A unique room link will be generated
+5. Share the link with friends
+6. When they click it, they'll join your room!
+
+### While Watching Together
+
+- **Play/Pause Controls**: Everyone can control the video (first person to hit play is the host)
+- **Live Reactions**: Click on the emoji bar to send reactions (👍, ❤️, 😂, 😮, 👏)
+- **Live Count**: See how many people are watching at the top of the screen
+- **Animated Reactions**: Emojis float across the screen when people react
+
+### Tips for Watch2gether
+
+1. **Share the room link**: Copy and paste the URL to your friends
+2. **Reactions are fun**: Share your reactions with the group
+3. **Real-time experience**: Enjoy together as everyone watches in sync
+4. **No delay**: You all see the same moment of the video
+
 ---
 
 ## ❓ Common Questions (FAQ)

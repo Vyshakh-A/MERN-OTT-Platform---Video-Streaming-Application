@@ -4,7 +4,7 @@ A fully-functional **Netflix-inspired video streaming platform** built with the 
 
 **Status**: ✅ **Production Ready** - Fully Functional & Tested  
 **Last Updated**: February 2026  
-**Version**: 1.0.0
+**Version**: 1.0.0vv
 
 ---
 
@@ -16,6 +16,8 @@ A fully-functional **Netflix-inspired video streaming platform** built with the 
 - ✅ **User Authentication**: JWT-based login/register with secure password hashing
 - ✅ **Database**: MongoDB with 20 pre-loaded videos and metadata
 - ✅ **Admin Panel**: Complete video management dashboard
+- ✅ **Watch2gether**: Collaborative video watching with real-time user interactions
+- ✅ **Live Reactions**: Emoji reactions and animated effects during collaborative viewing
 - ✅ **Responsive UI**: Tailwind CSS for mobile, tablet, and desktop
 - ✅ **Real-time UI**: React with Vite for fast development
 
@@ -24,6 +26,7 @@ A fully-functional **Netflix-inspired video streaming platform** built with the 
 - ✅ RESTful API design with proper HTTP status codes
 - ✅ JWT token authentication with protected routes
 - ✅ CORS enabled for cross-origin requests
+- ✅ WebSocket (Socket.io) for real-time collaborative features
 - ✅ Environment-based configuration (.env)
 - ✅ Database seeding with sample data
 - ✅ Error handling and logging

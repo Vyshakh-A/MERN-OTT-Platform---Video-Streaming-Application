@@ -261,6 +261,7 @@ Before starting, ensure:
 ### Admin Authentication
 
 - [ ] **Login as admin**
+
     ```
     Email: admin@example.com
     Password: admin123
@@ -513,6 +514,79 @@ Test on multiple browsers for compatibility:
 
 ---
 
+## 🎭 Phase 13: Watch2gether Feature Testing
+
+### Room Creation & API
+
+- [ ] **Watch2gether rooms endpoint works**
+
+    ```bash
+    curl http://localhost:5000/api/watch2gether/rooms
+    # Should return: [] (empty initially) or list of existing rooms
+    ```
+
+- [ ] **Create room endpoint**
+    ```bash
+    curl -X POST http://localhost:5000/api/watch2gether/rooms \
+      -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "roomTitle":"Test Watch Party",
+        "videoId":"VALID_VIDEO_ID"
+      }'
+    # Should return: {"_id":"...","roomTitle":"...","status":"active"}
+    ```
+
+### UI Components
+
+- [ ] **EmojiBar component visible**
+    - [ ] Emoji bar appears on RoomPage
+    - [ ] Shows multiple emoji options
+    - [ ] Emojis are clickable
+
+- [ ] **LiveIndicator works**
+    - [ ] Shows user count
+    - [ ] Updates when users join/leave
+    - [ ] Displays "Live" status
+
+- [ ] **FloatingEmojiLayer animates**
+    - [ ] Click emoji from EmojiBar
+    - [ ] Emoji appears and floats across screen
+    - [ ] Multiple emojis can animate simultaneously
+
+### Real-time Features (Socket.io)
+
+- [ ] **Socket connection works**
+    - [ ] No WebSocket errors in console
+    - [ ] Connection established when entering room
+    - [ ] User count updates in real-time
+
+- [ ] **Emoji reactions sync**
+    - [ ] Open RoomPage in two browsers
+    - [ ] Send emoji from Browser 1
+    - [ ] Emoji appears in Browser 2 instantly
+    - [ ] Animation visible in both browsers
+
+- [ ] **User join/leave detection**
+    - [ ] Open room in multiple tabs/windows
+    - [ ] User count increases when joining
+    - [ ] User count decreases when leaving
+    - [ ] LiveIndicator updates in real-time
+
+### Room Features
+
+- [ ] **Room persistence**
+    - [ ] Create room
+    - [ ] Refresh page - room still accessible
+    - [ ] Close and reopen tab - still in same room
+
+- [ ] **Room status management**
+    - [ ] Room shows "active" status
+    - [ ] Room can be created and accessed
+    - [ ] Rooms appear in room list endpoint
+
+---
+
 ## 📝 Verification Complete!
 
 If you've checked everything above and all items have ✅, congratulations! Your MERN video streaming application is **fully functional and ready to use**! 🎉
@@ -524,6 +598,8 @@ If you've checked everything above and all items have ✅, congratulations! Your
 - [ ] **Authentication**: Login, register, logout functional
 - [ ] **Videos**: Display, details, streaming all work
 - [ ] **Admin**: Dashboard, management working
+- [ ] **Watch2gether**: Room creation, emoji reactions, real-time sync working
+- [ ] **Real-time Features**: Socket.io, user count, animated reactions functional
 - [ ] **No Errors**: Console clean, no failures
 - [ ] **Performance**: Fast load times
 - [ ] **Security**: JWT, CORS, authorization working

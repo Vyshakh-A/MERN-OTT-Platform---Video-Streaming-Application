@@ -89,6 +89,7 @@ This installs:
 - `jsonwebtoken` - Authentication
 - `bcryptjs` - Password hashing
 - `cors` - Cross-origin requests
+- `socket.io` - Real-time WebSocket communication for Watch2gether
 - `dotenv` - Environment variables
 
 **Expected time**: 2-3 minutes
@@ -178,6 +179,7 @@ This installs:
 - `vite` - Build tool
 - `react-router-dom` - Routing
 - `tailwindcss` - Styling
+- `socket.io-client` - Real-time client for Watch2gether features
 - `axios` - HTTP client
 
 **Expected time**: 2-3 minutes
@@ -247,7 +249,25 @@ curl -X POST http://localhost:5000/api/auth/login \
   -d '{"email":"admin@example.com","password":"admin123"}'
 
 # Should see: {"token":"eyJhbG...",...}
+
+# Get all Watch2gether rooms
+curl http://localhost:5000/api/watch2gether/rooms
+
+# Create a new room (requires token from login)
+curl -X POST http://localhost:5000/api/watch2gether/rooms \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"roomTitle":"Watch Party","videoId":"VIDEO_ID"}'
 ```
+
+### Test Watch2gether Feature
+
+1. On home page, find a video
+2. Look for "Watch Together" or similar button
+3. Click to create a room
+4. You'll get a shareable link
+5. Open the link in another browser tab/window to simulate a friend joining
+6. Send emoji reactions and watch them animate across the screen
 
 ---
 

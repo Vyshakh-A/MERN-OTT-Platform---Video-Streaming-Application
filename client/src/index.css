@@ -1,1 +1,124 @@
 @import "tailwindcss";
+
+/* Global Styles */
+* {
+    @apply scroll-smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    @apply bg-black text-white antialiased;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-red-600 rounded-full;
+    &:hover {
+        @apply bg-red-500;
+    }
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float-up {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-in;
+}
+
+.animate-slideUp {
+    animation: slideUp 0.5s ease-out;
+}
+
+.animate-scaleIn {
+    animation: scaleIn 0.3s ease-out;
+}
+
+.animate-float-up {
+    animation: float-up 3s ease-out forwards;
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-netflix {
+    @apply bg-gradient-to-br from-black via-black/95 to-zinc-900;
+}
+
+/* Glassmorphism Effect */
+.glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+/* Premium Buttons */
+.btn-premium {
+    @apply px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 rounded-lg font-bold transition-all duration-300 transform hover:scale-105;
+}
+
+.btn-outline {
+    @apply px-6 py-3 border-2 border-white hover:bg-white/10 rounded-lg font-bold transition-all duration-300;
+}
+
+/* Premium Cards */
+.card-premium {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:border-red-600/50 transition-all duration-300;
+}
+
+/* Text Gradients */
+.text-gradient {
+    @apply text-transparent bg-gradient-to-r from-red-600 to-red-400 bg-clip-text;
+}
+
+/* Lines/Accents */
+.line-accent {
+    @apply w-1 h-6 md:h-8 bg-red-600 rounded-full;
+}

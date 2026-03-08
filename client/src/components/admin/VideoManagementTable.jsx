@@ -168,10 +168,23 @@ function VideoManagementTable({ token }) {
     }
 
     return (
-        <div>
+        <div className="animate-fadeIn">
             {error && (
-                <div className="bg-red-900 bg-opacity-50 border border-red-500 rounded-lg p-4 text-red-200 mb-6">
-                    {error}
+                <div className="bg-red-600/20 border border-red-500 rounded-xl p-6 text-red-400 mb-8 flex items-start gap-3">
+                    <svg
+                        className="w-6 h-6 flex-shrink-0 mt-0.5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                    >
+                        <path
+                            fillRule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                            clipRule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p className="font-bold">{error}</p>
+                    </div>
                 </div>
             )}
 
@@ -179,15 +192,22 @@ function VideoManagementTable({ token }) {
             <div className="mb-8">
                 <button
                     onClick={() => setShowForm(!showForm)}
-                    className="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-semibold transition"
+                    className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 px-6 py-3 rounded-lg font-bold uppercase tracking-wider transition-all duration-300 inline-flex items-center gap-2"
                 >
+                    <svg
+                        className="w-5 h-5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
                     {showForm ? "Cancel" : "Add New Video"}
                 </button>
 
                 {showForm && (
                     <form
                         onSubmit={handleCreateVideo}
-                        className="mt-6 bg-gray-800 border border-gray-700 rounded-lg p-6"
+                        className="mt-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-8"
                     >
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                             <input
@@ -200,7 +220,7 @@ function VideoManagementTable({ token }) {
                                         title: e.target.value,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition"
                                 required
                             />
                             <input
@@ -213,7 +233,7 @@ function VideoManagementTable({ token }) {
                                         genre: e.target.value,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition"
                                 required
                             />
                             <textarea
@@ -225,7 +245,7 @@ function VideoManagementTable({ token }) {
                                         shortDescription: e.target.value,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition"
                                 required
                             />
                             <input
@@ -238,7 +258,7 @@ function VideoManagementTable({ token }) {
                                         thumbnail: e.target.value,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition"
                                 required
                             />
                             <input
@@ -251,7 +271,7 @@ function VideoManagementTable({ token }) {
                                         videoUrl: e.target.value,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition"
                                 required
                             />
                             <input
@@ -264,7 +284,7 @@ function VideoManagementTable({ token }) {
                                         duration: parseInt(e.target.value) || 0,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition"
                             />
                             <textarea
                                 placeholder="Long Description"
@@ -275,7 +295,7 @@ function VideoManagementTable({ token }) {
                                         longDescription: e.target.value,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400 md:col-span-2"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:bg-white/10 transition md:col-span-2"
                             />
                             <select
                                 value={formData.rating}
@@ -285,7 +305,7 @@ function VideoManagementTable({ token }) {
                                         rating: e.target.value,
                                     })
                                 }
-                                className="bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white"
+                                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-600 focus:bg-white/10 transition"
                             >
                                 <option value="G">G</option>
                                 <option value="PG">PG</option>
@@ -297,7 +317,7 @@ function VideoManagementTable({ token }) {
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg font-semibold disabled:opacity-50"
+                            className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:opacity-50 px-6 py-3 rounded-lg font-bold disabled:cursor-not-allowed transition"
                         >
                             {submitting ? "Creating..." : "Create Video"}
                         </button>
@@ -306,23 +326,23 @@ function VideoManagementTable({ token }) {
             </div>
 
             {/* Videos Table */}
-            <div className="overflow-x-auto bg-gray-800 border border-gray-700 rounded-lg">
+            <div className="overflow-x-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl">
                 <table className="w-full">
-                    <thead className="bg-gray-700">
+                    <thead className="bg-white/10 border-b border-white/10">
                         <tr>
-                            <th className="px-6 py-4 text-left text-sm font-semibold">
+                            <th className="px-6 py-4 text-left text-sm font-black uppercase tracking-wider">
                                 Title
                             </th>
-                            <th className="px-6 py-4 text-left text-sm font-semibold">
+                            <th className="px-6 py-4 text-left text-sm font-black uppercase tracking-wider">
                                 Genre
                             </th>
-                            <th className="px-6 py-4 text-left text-sm font-semibold">
+                            <th className="px-6 py-4 text-left text-sm font-black uppercase tracking-wider">
                                 Views
                             </th>
-                            <th className="px-6 py-4 text-left text-sm font-semibold">
+                            <th className="px-6 py-4 text-left text-sm font-black uppercase tracking-wider">
                                 Status
                             </th>
-                            <th className="px-6 py-4 text-left text-sm font-semibold">
+                            <th className="px-6 py-4 text-left text-sm font-black uppercase tracking-wider">
                                 Actions
                             </th>
                         </tr>
@@ -332,8 +352,21 @@ function VideoManagementTable({ token }) {
                             <tr>
                                 <td
                                     colSpan="5"
-                                    className="px-6 py-8 text-center text-gray-400"
+                                    className="px-6 py-12 text-center text-gray-400"
                                 >
+                                    <svg
+                                        className="w-12 h-12 mx-auto mb-3 opacity-50"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={1.5}
+                                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"
+                                        />
+                                    </svg>
                                     No videos yet
                                 </td>
                             </tr>
@@ -341,19 +374,23 @@ function VideoManagementTable({ token }) {
                             videos.map((video) => (
                                 <tr
                                     key={video._id}
-                                    className="border-t border-gray-700 hover:bg-gray-700 transition"
+                                    className="border-t border-white/5 hover:bg-white/5 transition"
                                 >
-                                    <td className="px-6 py-4">{video.title}</td>
-                                    <td className="px-6 py-4">{video.genre}</td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 font-semibold">
+                                        {video.title}
+                                    </td>
+                                    <td className="px-6 py-4 text-gray-300">
+                                        {video.genre}
+                                    </td>
+                                    <td className="px-6 py-4 font-bold text-red-500">
                                         {video.viewCount}
                                     </td>
                                     <td className="px-6 py-4">
                                         <span
-                                            className={`px-3 py-1 rounded text-sm font-semibold ${
+                                            className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide transition ${
                                                 video.isPublished
-                                                    ? "bg-green-900 bg-opacity-50 text-green-300"
-                                                    : "bg-yellow-900 bg-opacity-50 text-yellow-300"
+                                                    ? "bg-green-600/30 text-green-300 border border-green-500/50"
+                                                    : "bg-yellow-600/30 text-yellow-300 border border-yellow-500/50"
                                             }`}
                                         >
                                             {video.isPublished
@@ -370,7 +407,7 @@ function VideoManagementTable({ token }) {
                                                         video.isPublished,
                                                     )
                                                 }
-                                                className={`px-3 py-1 rounded text-sm font-semibold transition ${
+                                                className={`px-3 py-2 rounded-lg text-xs font-bold transition ${
                                                     video.isPublished
                                                         ? "bg-yellow-600 hover:bg-yellow-700"
                                                         : "bg-green-600 hover:bg-green-700"
@@ -384,7 +421,7 @@ function VideoManagementTable({ token }) {
                                                 onClick={() =>
                                                     handleDeleteVideo(video._id)
                                                 }
-                                                className="px-3 py-1 bg-red-600 hover:bg-red-700 rounded text-sm font-semibold transition"
+                                                className="px-3 py-2 bg-red-600/80 hover:bg-red-700 rounded-lg text-xs font-bold transition"
                                             >
                                                 Delete
                                             </button>

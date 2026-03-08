@@ -509,6 +509,114 @@ npm run build
 
 ---
 
+## 🎭 Watch2gether Issues
+
+### Real-time Features Not Working
+
+**Error**: Emoji reactions don't appear or user count doesn't update
+
+**Causes & Solutions**:
+
+1. **Socket.io connection failed:**
+
+    ```bash
+    # Check server is running with Socket.io
+    npm run dev
+    # Look for socket.io initialization in logs
+    ```
+
+2. **Check WebSocket connection in browser:**
+
+    ```javascript
+    // In browser console (F12)
+    // Socket.io client should connect
+    // Check Network > WS tab for WebSocket connection
+    ```
+
+3. **CORS issue with WebSocket:**
+    - Ensure backend has correct CORS settings
+    - Check `server.js` has: `origin: "http://localhost:5173"`
+
+4. **Port 5000 not accessible:**
+    ```bash
+    # Test connection
+    curl http://localhost:5000/api/watch2gether/rooms
+    ```
+
+### Rooms Not Creating
+
+**Error**: Can't create watch2gether room or room list empty
+
+**Solutions**:
+
+1. **Verify Watch2gether routes are registered:**
+
+    ```bash
+    curl http://localhost:5000/api/watch2gether/rooms
+    # Should return array (empty or with rooms)
+    ```
+
+2. **Check authentication token:**
+
+    ```bash
+    # Must have valid JWT token for creating rooms
+    curl -X POST http://localhost:5000/api/watch2gether/rooms \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"roomTitle":"Test","videoId":"VALID_ID"}'
+    ```
+
+3. **Verify video ID is valid:**
+    ```bash
+    curl http://localhost:5000/api/videos
+    # Copy a valid video ID and use it in room creation
+    ```
+
+### Emoji Reactions Not Showing
+
+**Error**: Click emoji bar but nothing appears
+
+**Solutions**:
+
+1. **Check FloatingEmojiLayer component:**
+    - Make sure you're on RoomPage
+    - Emoji bar should be visible at bottom
+
+2. **Check Socket.io emit:**
+
+    ```javascript
+    // In browser console
+    // Should see emission of emoji events
+    ```
+
+3. **Verify multiple clients:**
+    - Open room in 2+ browser tabs/windows
+    - Send emoji from one tab
+    - Should appear in others
+
+### User Count Not Updating
+
+**Error**: LiveIndicator shows wrong count or doesn't change
+
+**Solutions**:
+
+1. **Check Socket.io join/leave events:**
+    - Open DevTools Network > WS
+    - Observe WebSocket messages
+    - Should see user-related events
+
+2. **Verify LiveIndicator mounted:**
+    - Component should be visible on RoomPage
+    - Should show numeric count
+
+3. **Test with multiple windows:**
+    ```bash
+    # Open in multiple tabs
+    # Count should update as you open/close tabs
+    ```
+
+---
+
 ## 💾 Reset Everything
 
 If nothing works, do a complete reset:
