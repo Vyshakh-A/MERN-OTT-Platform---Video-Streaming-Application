@@ -1,10 +1,10 @@
-# 🚀 Setup Guide - MERN Video Streaming Platform
+# Setup Guide - MERN Video Streaming Platform
 
 Complete step-by-step instructions to get your video streaming application running.
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 Before you start, make sure you have installed:
 
@@ -25,7 +25,7 @@ mongod --version  # Should show version info
 
 ---
 
-## 🗄️ Step 1: Set Up MongoDB
+## Step 1: Set Up MongoDB
 
 ### Option A: Local MongoDB (Recommended for Development)
 
@@ -38,7 +38,7 @@ mongod --version  # Should show version info
     ```bash
     mongod
     ```
-    You should see: `Waiting for connections on port 27017`
+    You should see: Waiting for connections on port 27017
 
 #### macOS:
 
@@ -75,7 +75,7 @@ mongosh  # Connect to local MongoDB
 
 ---
 
-## 📦 Step 2: Install Backend Dependencies
+## Step 2: Install Backend Dependencies
 
 ```bash
 cd server
@@ -96,7 +96,7 @@ This installs:
 
 ---
 
-## ⚙️ Step 3: Configure Backend Environment
+## Step 3: Configure Backend Environment
 
 Create `server/.env` file:
 
@@ -118,7 +118,7 @@ NODE_ENV=development
 
 ---
 
-## 🌱 Step 4: Seed Initial Data
+## Step 4: Seed Initial Data
 
 The application comes with 20 pre-loaded videos.
 
@@ -130,11 +130,11 @@ npm run seed
 You should see:
 
 ```
-✅ Connected to MongoDB
-✅ Database cleared
-✅ 20 videos created
-✅ Test user created
-✅ Seeding complete!
+Connected to MongoDB
+Database cleared
+20 videos created
+Test user created
+Seeding complete!
 ```
 
 **What gets created:**
@@ -145,7 +145,7 @@ You should see:
 
 ---
 
-## 🎬 Step 5: Start Backend Server
+## Step 5: Start Backend Server
 
 ```bash
 cd server
@@ -155,16 +155,16 @@ npm run dev
 **Success indicators:**
 
 ```
-✅ MongoDB connected successfully
-✅ Server running on port 5000
-✅ Listening at http://localhost:5000
+MongoDB connected successfully
+Server running on port 5000
+Listening at http://localhost:5000
 ```
 
-**Keep this terminal open!** ☝️
+**Keep this terminal open!**
 
 ---
 
-## 🎨 Step 6: Install Frontend Dependencies
+## Step 6: Install Frontend Dependencies
 
 Open **new terminal** and run:
 
@@ -186,7 +186,7 @@ This installs:
 
 ---
 
-## 🌐 Step 7: Configure Frontend Environment
+## Step 7: Configure Frontend Environment
 
 Create `client/.env.local`:
 
@@ -196,7 +196,7 @@ VITE_API_BASE_URL=http://localhost:5000
 
 ---
 
-## 🚀 Step 8: Start Frontend Development Server
+## Step 8: Start Frontend Development Server
 
 In the **new terminal** (where you installed frontend):
 
@@ -210,21 +210,21 @@ npm run dev
 ```
   VITE v5.0.0  ready in 500 ms
 
-  ➜  Local:   http://localhost:5173/
-  ➜  Network: use --host to expose
+  Local:   http://localhost:5173/
+  Network: use --host to expose
 ```
 
 ---
 
-## ✅ Verify Everything Works
+## Verify Everything Works
 
 Open browser and visit: **http://localhost:5173**
 
 You should see:
 
-- ✅ 20 video cards on home page
-- ✅ Click on a video to see details
-- ✅ Click "Play Now" to stream video
+- 20 video cards on home page
+- Click on a video to see details
+- Click "Play Now" to stream video
 
 ### Test Admin Features
 
@@ -271,7 +271,7 @@ curl -X POST http://localhost:5000/api/watch2gether/rooms \
 
 ---
 
-## 📁 File Structure After Setup
+## File Structure After Setup
 
 ```
 server/
@@ -298,7 +298,7 @@ client/
 
 ---
 
-## 🎯 What's Running Now
+## What's Running Now
 
 | Service     | URL                   | Purpose            |
 | ----------- | --------------------- | ------------------ |
@@ -308,7 +308,7 @@ client/
 
 ---
 
-## 🐛 Troubleshooting Setup
+## Troubleshooting Setup
 
 ### Port Already in Use
 
@@ -350,12 +350,12 @@ npm install
 **Solution**:
 
 1. Check seed ran: `npm run seed` in `server/` directory
-2. Verify MongoDB connected: Check for ✅ in server logs
+2. Verify MongoDB connected: Check for messages in server logs
 3. Check `/api/debug/files` endpoint for file status
 
 ---
 
-## 📚 Next Steps
+## Next Steps
 
 1. **Verify Everything**: See [VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)
 2. **Understanding the Project**: Read [PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)
@@ -363,7 +363,7 @@ npm install
 
 ---
 
-## 💾 Useful Commands
+## Useful Commands
 
 ```bash
 # View MongoDB collections
@@ -386,4 +386,4 @@ tail -f server/logs.txt (if logging enabled)
 
 ---
 
-**You're all set! Enjoy your video streaming platform! 🎉**
+**You're all set! Enjoy your video streaming platform!**

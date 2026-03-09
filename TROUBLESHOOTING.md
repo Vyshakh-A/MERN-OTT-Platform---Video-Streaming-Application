@@ -1,10 +1,10 @@
-# 🆘 Troubleshooting Guide - MERN Video Streaming Platform
+# Troubleshooting Guide - MERN Video Streaming Platform
 
 Common issues and their solutions.
 
 ---
 
-## 🔧 Backend Issues
+## Backend Issues
 
 ### Backend Won't Start
 
@@ -210,7 +210,7 @@ mkdir -p server/uploads/thumbnails
 
 ---
 
-## 🎨 Frontend Issues
+## Frontend Issues
 
 ### Frontend Won't Start
 
@@ -418,7 +418,7 @@ curl http://localhost:5000/api/videos
 
 ---
 
-## 🔍 General Debugging
+## General Debugging
 
 ### Check What's Connected
 
@@ -474,7 +474,7 @@ location.reload();
 
 ---
 
-## 🚀 Performance Issues
+## Performance Issues
 
 ### Application Slow
 
@@ -509,7 +509,7 @@ npm run build
 
 ---
 
-## 🎭 Watch2gether Issues
+## Watch2gether Issues
 
 ### Real-time Features Not Working
 
@@ -617,7 +617,7 @@ npm run build
 
 ---
 
-## 💾 Reset Everything
+## Reset Everything
 
 If nothing works, do a complete reset:
 
@@ -638,17 +638,17 @@ cd client && npm run dev
 
 ---
 
-## 📞 Still Having Issues?
+## Still Having Issues?
 
 **Check these in order:**
 
-1. ✅ MongoDB running? (`mongod` or service)
-2. ✅ Backend server running? (`npm run dev` in server/)
-3. ✅ Frontend server running? (`npm run dev` in client/)
-4. ✅ Database seeded? (`npm run seed`)
-5. ✅ Correct URLs? (API: 5000, Frontend: 5173)
-6. ✅ Browser console clear? (No red errors in F12)
-7. ✅ `.env` files created with correct values?
+1. MongoDB running? (`mongod` or service)
+2. Backend server running? (`npm run dev` in server/)
+3. Frontend server running? (`npm run dev` in client/)
+4. Database seeded? (`npm run seed`)
+5. Correct URLs? (API: 5000, Frontend: 5173)
+6. Browser console clear? (No red errors in F12)
+7. `.env` files created with correct values?
 
 **If still stuck:**
 
@@ -664,4 +664,4 @@ cd client && npm run dev
 2. One of the servers not started
 3. `.env` file missing or incorrect
 
-**You've got this! 💪**
+**You've got this!**
